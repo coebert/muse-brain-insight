@@ -1,0 +1,12 @@
+# Local raw samples, derived reports, masks and all model weights are private.
+*
+!.gitignore
+!*.py
+!*.mjs
+!viewer.html
+!*.md
+!protocol.json
+!sources.csv
+!requirements.txt
+!Makefile
+!SHA256SUMS

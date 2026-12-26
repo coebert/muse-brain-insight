@@ -1,0 +1,16 @@
+{
+  "version":"nmb-01",
+  "setting":"offline retrospective methods development",
+  "partition_sha256":"f39073c6acdda6629f2f1adeea31aba34fcf53c993970be4c5628f177ede58ab",
+  "source":"DOSE-I v2. 80 train, 18 model choice, 18 calibration, 30 internal test, 25 untouched reserve, keyed by study ID.",
+  "primary_research_question":"Awake paralysis error in independently confirmed responders. No accessible native validation cases. Keep sealed.",
+  "development_endpoint":"Study LOC key (1, no response to repeated request) vs ROC key (0, response returned) under propofol. Extract [key -14, key -6) seconds. Treat as association only.",
+  "secondary":"Separate grouped MOAA/S 1 versus 5 model. Never pool with transition training. Exclude +/-15 seconds around SOC transitions. Use the same six-second guard.",
+  "stress":"Repeat on matched [key -8,key) windows, remove 30-42 Hz, inspect low and high EMG proxy strata, electrode reversal, missing channels and artefacts. Oslo protocols as unmatched-site stress only.",
+  "candidates":["ratio","linear","wave","spec"],
+  "selection":"Highest uncalibrated event AUROC on model-choice IDs, preferring first in list within 0.01. Freeze before internal test. Legacy refit and COEBIS-2 are comparators only.",
+  "seed":4817,
+  "epochs":30,
+  "criterion":"L2 logistic or binary cross entropy, temperature plus intercept on calibration group only, nonnegative slope. Threshold 0.5. Confidence screen 0.35-0.65, or >4 absolute training SD on any low-band feature. Operational status always abstain.",
+  "interval":"1000 fixed-prediction percentile bootstraps by complete study ID. No independent claims."
+}
