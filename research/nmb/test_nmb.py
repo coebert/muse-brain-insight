@@ -85,7 +85,16 @@ class Signals(unittest.TestCase):
         a=fixture()*.25
         a[:,200:340]*=5;a[:,660:800]*=6
         v=features(a)
+        # At 0.25 scale the slow channel spans ~7 microvolts, above the 5 µV cutoff.
+        self.assertFalse(v['suppression']['burst_suppression_candidate'])
+        self.assertEqual(v['suppression']['low_voltage_fraction'],0)
+    def test_bilateral_low_excursion(self):
+        a=fixture()*.1
+        for i in [200,660]:a[:,i:i+140]=fixture()[:,i:i+140]
+        v=features(a)
         self.assertTrue(v['suppression']['burst_suppression_candidate'])
+        self.assertGreater(v['suppression']['low_voltage_fraction'],0)
+        self.assertLess(v['suppression']['low_voltage_fraction'],1)
     def test_window_mask_and_gap(self):
         t=np.arange(1000)/125;x=fixture()[0]
         z=np.zeros((0,2))
