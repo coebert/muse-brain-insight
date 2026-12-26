@@ -5,6 +5,11 @@ import sys,json,os,hashlib,math
 HASH=lambda b:hashlib.sha256(b).hexdigest()
 def build(run,challenge,output):
     os.umask(0o077)
+    base=Path(__file__).resolve().parent
+    if output.resolve().is_relative_to(base) and not output.resolve().is_relative_to(base/'local.nosync'):
+        raise ValueError('private dashboard must stay outside tracked source')
+    from verify_local import audit
+    audit(run)
     read=lambda p:json.loads(p.read_text())
     metrics=read(run/'metrics.json')
     extra=read(run/'sensitivity.json')
