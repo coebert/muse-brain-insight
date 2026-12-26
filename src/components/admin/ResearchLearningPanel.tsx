@@ -1,3 +1,4 @@
+import { ResponseStudy } from "./ResponseStudy";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { RESEARCH_SCORE_NOTE } from "@/lib/eeg/descriptor-only";
 import blockade from "@/lib/eeg/research-blockade.json";
@@ -16,6 +17,7 @@ export function ResearchLearningPanel() {
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-5 text-sm">
+        <ResponseStudy />
         <section className="space-y-2">
           <h3 className="font-medium">Awake during neuromuscular blockade</h3>
           <p>One participant at a time was held out while a model learned from the other five. The model used frontal alpha power relative to each person’s awake baseline. It classified {blockade.falseSedated} of {blockade.volunteers} awake, paralysed volunteers as sedated.</p>
