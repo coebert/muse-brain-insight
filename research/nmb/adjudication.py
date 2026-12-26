@@ -20,6 +20,13 @@ def covers(row):
             and digest==row.get('linked_sha256')):return False
     margin=row['clock_uncertainty_s']
     a,b=row['start']-margin,row['stop']+margin
+    # For the primary analysis the positive response belongs to this EEG interval.
+    # A longer assessment interval must not lend its command to neighbouring crops.
+    if (min(row['block_from'], row['evidence_start'], row['evidence_checked_s']) < 0
+            or row['command_s'] - margin < row['start']
+            or row['positive_response_s'] + margin >= row['stop']
+            or row['command_s'] + margin >= row['positive_response_s'] - margin):
+        return False
     return (margin>=0 and row['start']<row['stop'] and
             0<=max(row['block_from'],row['evidence_start'],row['evidence_checked_s'])<=a<b<=
             min(row['block_to'],row['evidence_end'],row['expires_s']) and
@@ -31,7 +38,8 @@ def primary(rows,threshold,persistence):
     seen={};studies={};checks=[]
     for r in rows:
         person=r['subject'];rec=r['recording']
-        if not person or not rec:raise ValueError('missing pseudonym or recording')
+        if any(not isinstance(v, str) or not v.strip() or v != v.strip() for v in (person, rec)):
+            raise ValueError('missing or ambiguous pseudonym or recording')
         if covers(r):
             d=r['recording_sha256']
             if seen.setdefault(d,(person,rec))!=(person,rec) or studies.setdefault(rec,d)!=d:
@@ -39,6 +47,11 @@ def primary(rows,threshold,persistence):
             checks.append(r)
         else:checks.append({**r,'adjudicated':False})
     out=awake_audit(checks,threshold,persistence)
+    # Count any single false low-response label even when persistence is required
+    # for the separate episode analysis. An always-abstaining system has no rate.
+    any_label = awake_audit(checks, threshold, 1)
+    out['any_false_label'] = {k: any_label[k] for k in
+                              ('eligible', 'scored', 'events', 'rate', 'interval', 'abstention')}
     out.update(eligible_hours=out['eligible_s']/3600,observed_hours=out['scored_s']/3600,
        episode_count=len(out['episodes_s']),total_episode_s=sum(out['episodes_s']),
        median_episode_s=float(np.median(out['episodes_s'])) if out['episodes_s'] else None,

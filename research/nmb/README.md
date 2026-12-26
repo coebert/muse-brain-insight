@@ -4,6 +4,10 @@
 
 This branch adds two retrospective response experiments and an aggregate panel under the existing research review. There is no live inference hook or communication with a clinical device. The published estimator, dose handling, alerts, exports, safeguards and brain-age work are unchanged.
 
+## Extension 02 · additional data quality and training
+
+The [measured results and reproduction guide](RESULTS_02.md) cover two separate offline studies, signal stress checks and the [independent roster check](roster.py). Read the [analysis plan](EXTENSION_02.md) with the recorded source corrections. No new awake-paralysis cohort qualified. Neither extension enters the original nmb-01 model or the dashboard.
+
 ## Start with the evidence
 
 - [Model card and measured failures](MODEL_CARD.md) · [Methods and audit](AUDIT.md) · [Data register](sources.csv) · [Frozen development rules](protocol.json)

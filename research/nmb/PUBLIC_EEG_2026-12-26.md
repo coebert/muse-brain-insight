@@ -1,5 +1,7 @@
 # Public EEG search · 26 December 2026
 
+> This is the initial screening record. See [subsequent source checks and experiments](RESULTS_02.md) for updates to eligibility and actual uses. The original screening results below are retained for provenance.
+
 **No additional public cohort passed the awake-paralysis criteria. No new source was used to fit, calibrate or test a model.** The existing 256-entry source catalogue, existing validation register and the ten original nmb-01 source entries were checked first. New here means newly identified for this project. It does not imply the participants are independent of all previous research.
 
 ## Decisions for the next experiment

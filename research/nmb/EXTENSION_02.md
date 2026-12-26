@@ -1,0 +1,29 @@
+# MindGuard retrospective extension 02 • analysis plan
+
+26 December 2026. Set before analysing the new model outputs. This is a development plan, without prospective registration. All nmb-01 results and exclusions stay frozen. No operational score or dosing output. No synthetic performance evidence.
+
+## Primary challenge
+
+Use only independently adjudicated positive command responses during verified, synchronised blockade with preserved communication. Require complete sample, response and block intervals including timing uncertainty, no conflicting or stale evidence, an independent case roster and an independently fixed decision threshold and persistence. Keep all related people out of development. Report coverage beside error and never record a missing test as zero errors. No current study meets these conditions. The six previously analysed figure summaries are excluded.
+
+## Separate suppression morphology study
+
+Use only version 1 of Figshare 29859185. Exclude post-arrest, cell and simulation data. Pair by the published numeric recording key across the MAT container and embedded EDF labels, checking count, condition, signal shape and lead agreement. Remove whole keys with ambiguous or conflicting labels. Assume the paired key groups the two visits based on internal identifiers and the publication's description of repeated measurements. This is provisional internal development. Do not claim independent participant validation.
+
+Use leave-one-key-out folds assigned before any new features. Each held-out pair contributes one 50-second source epoch per condition, always the first, to avoid weighting longer surgical recordings more. Select C3-P3 and C4-P4 by name. Use 250 Hz, require finite nonconstant samples, and stop on repeated epoch content. No absolute voltage threshold. Compute the log ratio of 90th to 10th percentile half-second peak-to-peak excursion and the fraction of half-seconds below 20% of the within-channel 90th percentile. Average across channels. Fit centre and scale only on each fold's training set. Fit an intercept and L2 logistic model with penalty 2 on both features, compare with the first feature alone. Fixed 0.5 cut. No tuning or calibration selection. Report paired ranking, pooled out-of-fold metrics, 1,000 key-resampled intervals and exact error intervals. No claim of onset detection or scope beyond these selected study epochs. Save versioned numerical weights in the private run directory only. Never transform these labels into a consciousness target.
+
+## Additional safeguards
+
+Surgical acquisition with unclear units or response timing is ineligible for response fitting. Jaw activity without labelled contractions or direct EMG supports feature perturbation checks only. Preprocessed ketamine exposure and eye state do not establish command responses. Natural drowsiness is a separate behavioural endpoint. Exclude uncertain response codes from supervised fitting. Keep drug, site, participant and task families separate.
+
+## Behavioural transfer experiment
+
+Use only Granada (Zenodo 21620509 + associated OSF 3kgjw). Link exclusively through the authors' published crosswalk and trial number. Use the source pre-stimulus theta and alpha measures. The published file is preselected for the upper within-person third of the theta/alpha ratio, and individual peak estimation uses the participant's wider record. All results are retrospective and conditional on that subset. No inference to drug exposure or awareness. Do not train on response codes, previous outcomes, accuracy, ordinal task features, channel artefact proxies or reaction times.
+
+Assign 16/4/4/8 source participants by fixed SHA-256 ordering to fit, selection, calibration and test before loading features into the model. Use measured positive button responses including errors versus omissions. Verify against the event table on the sample clock, block, stimulus and original response fields. Treat S32 as left only when corroborated by the authors' code, correct latency and response field. Reject overlapping response assignment, ambiguous or missing markers, invalid RT, timing gaps or breaks and a button press within the two-second feature crop. Do not assign a second response from the same press. Treat omissions only as protocol no-response observations and exclude competing presses over four seconds. Report rejection and class counts. Sensitivity analysis includes preceding presses while preserving the other gates. No retrospective relabelling of a miss as unconsciousness.
+
+Compare prevalence, a log theta/alpha logistic baseline, two log features with L2 logistic regression, and a small PyTorch network (two inputs, four hidden tanh units). Training-only standardisation. Fixed 30 epochs for the network, fixed seed 4817, full-batch AdamW. Rank by selection AUROC, preferring logistic simplicity within 0.01. Freeze parameters and monotone logistic calibration on the designated calibration split before computing the test scores. Evaluate fixed 0.5 decisions, participant bootstrap intervals, within-person ranking, 5-bin ECE and descriptive offline abstention between 0.35 and 0.65 or outside four training SD. Save the selected research graph only for parity testing, with no app loader. No temporal CNN is justified by two scalar features per trial.
+
+## Dated clarification after inspecting the source scripts and evaluating the fixed models
+
+26 December 2026. The authors' drowsy selection also uses surrounding trials. The initial description of an upper third is incomplete. The released epochs extend to +5 ms to keep event metadata. The exact spectral support and effects of offline filtering are unverified. The secondary analysis of sub-150 ms responses, below-cutoff selections, competing cues and the morphology frequency perturbations are post hoc. No thresholds or fits were revised. See [the results](RESULTS_02.md) for the implications.
