@@ -122,4 +122,3 @@ def main(dest):
     with ThreadPoolExecutor(4) as pool: list(pool.map(work,sessions))
     if len(list(dest.glob('*.npz')))!=len(sessions): raise RuntimeError('incomplete release')
 if __name__=='__main__': main(Path(sys.argv[1]))
-
