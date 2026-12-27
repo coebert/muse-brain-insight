@@ -1,0 +1,5 @@
+# Exploratory controls for interpretation
+
+The study 07 primary candidates have been selected and frozen using the development data. Specify these checks before observing any internal or US outcomes. They cannot replace the primary choice. The selected causal CNN differs from the reference in both architecture and low-chin weighting. Train a second CNN on the same 70 fitting recordings with the original record and class balance but no chin weighting. Use identical initialisation, optimisation, epoch selection, calibration and cut procedure. Report the paired change in low-chin wake recall, sleep specificity and overall W sensitivity between the two networks. Reproducing the published selection trajectory with weighting on is a prerequisite.
+
+As a separate counterfactual check, mask all history in the selected CNN using its standard start-of-recording input. Keep the fitted calibration and cut unchanged. This is a distribution shift test only. It is not a newly trained alternative. Do not apply either control to an anaesthesia recording. Never report an estimated benefit of extra weighting without disclosing these comparisons.

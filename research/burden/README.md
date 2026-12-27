@@ -6,6 +6,10 @@ A recording-level filter sharply reduced the number of normal-designated files s
 
 All components are offline and experimental. Clinical output is always abstention, including when blockade information is missing, stale, conflicted, present or apparently absent. No app route, registry, alarm, clinical comparator, brain-age research or anaesthesia checkpoint changes. No patient inputs. No dose, diagnosis or patient monitoring use.
 
+## Follow-up study 07
+
+[EEG wake scoring and muscle activity](../replication/README.md) checks the low-chin finding in two additional cohorts, compares temporal models and reports a separate timing sensitivity analysis. The original pilot models and results are unchanged.
+
 ## What to open
 
 MindGuard-EEG-Review-06.html opens locally in a browser. It contains aggregate results only. The selectors change the proportion of each file reviewed, annotation family and model. The data are fixed. No script reads local EEG or requests a network service.

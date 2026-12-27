@@ -1,0 +1,7 @@
+# Secondary experiment · Preserving rare EEG annotations
+
+Use the 24 known assessment files from NMT-Events used in studies 04–06. Freeze the following methods before re-extracting them. These exploratory, paired comparisons are dependent on earlier observations. They cannot be reported as external validation. Do not access any additional control EEG.
+
+Rank all clean windows using the frozen 06 temporal prediction of any mark. The first comparator interleaves the top score ranks of the any, sharp and delta outputs, taking the best rank for each epoch and breaking ties by the sum of percentiles. The second adds a six-second spacing rule to that ranking to reduce repetitive review of adjacent windows. Fill any shortfall in rank order. Apply all three methods with the same 2%, 5% and 10% budget per file rounded up. The principal descriptive comparison uses 5%. Use no reference mask, annotation channel count or diagnosis to choose intervals. Rank even those of uncertain timing.
+
+Compare a hit on any clean marked time in a person, window and annotation-row coverage, separately counting marks with one to four documented leads, and the subset of people whose positive windows occupy at most 5% of their usable signal. Measure fragmentation as runs of consecutive windows. Reproduce the preceding 249 of 1,473 marked windows at 5% before reporting results. Quality failures and uncertain references must remain explicit. No claim that a non-reviewed interval is negative. No change to prior models.
