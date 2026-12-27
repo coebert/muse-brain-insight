@@ -4,6 +4,10 @@
 
 Offline public-data experiments on time, lead location, movement and eye condition. Clinical output is always abstention. No public app, alarm, dose calculation, anaesthesia model, brain-age component or model registry entry changed. A high or low review score cannot establish awareness, a diagnosis or a negative clinical result.
 
+## Follow-up study 06
+
+[Review burden and muscle activity](../burden/README.md) tests the cost of filtering recordings, temporal ranking, measured chin activity during scored wake and device transfer. No change to the study 05 weights or conclusions.
+
 ## Reproduce
 
 Reference run on an isolated Linux x86-64 CPU using Python 3.14.4, Node 22.23.5 and two CPU threads. No Apple GPU was available. Training uses scikit-learn. PyTorch supplies the numeric export and parity check. No paid inference service. Use a fresh, access-controlled directory outside Git, backups and cloud sync. Allow several GB of space and multiple GB of public downloads. Run from this folder in the isolated research branch. The two earlier private archives contain public-data models only. Obtain the exact study 03 and 04 files or reproduce their releases first. SHA-256 pins are checked before use. Never substitute patient data.

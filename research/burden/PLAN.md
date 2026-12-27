@@ -1,0 +1,21 @@
+# MindGuard 06 · Review burden study
+
+27 December 2026. Retrospective public research. Decisions fixed before reading any new EEG. Study 05 outcomes on the older NMT-Events recordings are known. This is an internal development comparison. No diagnostic or consciousness output.
+
+## Allocation and processing
+
+Use NMT-Events 1.0 CC BY 4.0. Verify the inherited study 04 roster. Keep its 113 annotated participants (65 fit, 12 selection, 12 calibration and 24 internal assessment), exclude all 113 normal controls from 04 and all 48 from 05. Apply ascending SHA-256 of "normal06|" plus the decimal study key to the 801 remaining normal participants. Take 80 fit, 30 selection, 60 calibration, 100 assessment and 531 sealed. No replacements. Read assessment waveforms only after locking choices. Preserve the original 19-lead 200 Hz, 2 s, clipping, flat-line, duplication, extreme crest and minimum 30 usable epoch checks. Reject non-200 Hz data. Retain only derived descriptors, missingness and private manifests. Signal duplicates and split overlap halt evaluation.
+
+The normal designation applies to the complete recording. Never treat it as proof of a normal epoch. Use the same annotation uncertainty bounds and study 05 feature definitions, with no corrected voltage, labels as predictors, clock corrections, demographics or processed indices. The primary review action requires a score reaching the study 05 any-mark cut in a clean epoch AND passing a whole-record eligibility threshold. A rejected file never produces a negative result. Clinical output is always abstention.
+
+## Primary experiment
+
+Compare an ungated 05 review against two signal-only record classifiers (regularised logistic regression and a small gradient booster) and two training-free summaries of 05 scores (maximum and mean of the upper 5%). Each file is one observation. Fit the classifiers only to source recording designations on their assigned fitting participants. Do not train on in-sample scores produced by study 05. Use average precision for whole-file designation in selection only. Among candidates within 0.01 of the best, prefer upper-tail mean, maximum, logistic and booster in that order. Retain selection results for every candidate.
+
+Apply a monotone logistic calibration to the chosen score using the calibration participants only. Keep the raw ranking for threshold comparisons. With n accepted normal calibration records, the cut is order statistic ceil((n+1) × 0.90) in ascending order, requiring a strictly larger score. Use the identical procedure separately for the simpler comparison methods. Never optimise the cut on assessment data. Risk control assumes exchangeability of accepted normal recordings. It cannot guarantee a particular observed test rate, clinical specificity or performance on new sites.
+
+Report a paired comparison of file review burden on previously unused normal recordings and capture of marked time in the reused abnormal recordings. Screening targets for further study are at most 10% of accepted normal files flagged, at least 80% of the old correctly flagged marked windows retained and at least 80% of previously captured participants still represented. Require at least 80 normal and 20 abnormal files passing acquisition checks and at least 40 normal calibration files. Check the unconditional denominators and the exact two-sided 95% intervals. Meeting point targets cannot establish clinical readiness. Report the distribution of flags, workload, missed windows, abstentions and results by event family. Compare ranking, calibration and discrimination of the whole-record target separately from marked windows. This offline pipeline cannot measure detection delay.
+
+## Separate experiments
+
+Explore time context for sharp or delta annotation ranking and task-related muscle contamination using only public EEG. Any supplementary analyses are separate from the primary choice and cannot rescue a failed target. Do not open the normal reserve for these. Maintain the prior anaesthesia and brain-age work unchanged. The primary safety challenge still requires independent positive communication and contemporaneous verified blockade. Neither an eye or movement cue nor reduced signal power meets it.
