@@ -4,6 +4,8 @@
 
 **Do not promote these models.** The Boston-calibrated temporal CNN labelled 596 of 1,211 intervals containing a target and recorded keypress as sleep in an unfamiliar laboratory task. No new recording with verified awake systemic neuromuscular blockade was identified. Clinical output always abstains. There are no changes to the clinical app, brain-age, anaesthesia model, dose calculations or published weights.
 
+[Study 09](../response/README.md) trains a dedicated EEG model against documented task responses and tests it on the second Coimbra run. The same participants contributed both runs.
+
 ## Read the study
 
 Open MindGuard-EEG-Review-08.html locally. The controls compare earlier Dutch and new Boston calibrations, alternative stage boundaries, age groups and models. The dashboard contains only aggregates and runs offline. The accompanying MindGuard-EEG-Models-08.zip includes numbered scripts' hashes, environment, protocols, four ONNX projections, the prior study weights used here, maps, operating points, checksums and aggregate evidence. Use model/lock.json for study 08. The prior directory is retained for exact reproduction. The diagnostic distance model is stored separately.
