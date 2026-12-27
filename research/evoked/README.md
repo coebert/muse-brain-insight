@@ -6,6 +6,8 @@
 
 Open MindGuard-EEG-Review-10.html locally to inspect the two sites, decision rules, later analysis, event controls, age groups, aggregate time courses, training losses and numerical checks. No uploads or patient input. MindGuard-EEG-Models-10.zip contains frozen state dictionaries, ONNX projections, environment, protocols and aggregate results for private research. No raw data, individual scores or personal roster are included.
 
+[Study 11](../covert/README.md) tests which hand was cued during overt movement and imagery, with time-aligned forearm EMG and a separate transfer cohort. The awake-paralysis question remains open.
+
 ## Replication
 
 Use a private, non-synced location outside the repository and apart from clinical data. From research/evoked in the full branch, allow about 13 GB of network transfer and several GB of working space and memory. Use a fresh run folder for each attempt. These steps were tested with Python 3.14.4, Linux x86-64 CPU and Node 22.23.5. Computation on the user's Mac or Apple Silicon was unavailable.

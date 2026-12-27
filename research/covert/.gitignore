@@ -1,0 +1,6 @@
+*
+!.gitignore
+!*.py
+!*.mjs
+!*.md
+!sources.csv
