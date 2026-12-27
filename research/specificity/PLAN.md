@@ -1,0 +1,21 @@
+# MindGuard 08 · Comparing wake detection at a common false-positive rate
+
+27 December 2026. Fixed before extracting any new waveform in study 08. The pilot and study 07 results are known. This is an internal analysis plan for retrospective research. It is not a trial registration.
+
+## New same-site cohort
+
+Use the 994 annotated PhysioNet 2018 Challenge records from Massachusetts General Hospital. Rebuild the prior hash order and exclude both the format example and the 80 study 07 assessment keys. Do not access any challenge test directory. Sort each adult band (18–39, 40–64, 65+) by SHA-256 of "specificity08|" plus source key. Take 20 per band for calibration and the next 40 per band for assessment. Assign before segmentation. Keep everyone else sealed. One sleep recording per public key. No replacements, no re-identification. No cross-source pooling. Stage and age come from the publisher. Age is used only for sampling and auditing. Never enter age, EMG or metadata as EEG inputs.
+
+Verify masks and file digests and preserve study 07 lead, quality and gap checks. Read F4-M1 and O2-M1 at 200 Hz and measure bipolar chin separately. Require EEG compatibility checks before calibration. Use 30-second epochs. Use the strict single-stage, all-sample rule for the primary analysis. For sensitivity, allow a single inconsistent sample on either edge with the study 07 rule. Do not shift logits or tune any label boundary. Report both analyses including discarded time. Never convert a non-response or a sleep stage into an awareness label.
+
+## Fixed comparison
+
+Use the exact study 07 CNN and new logistic reference weights. Recalibrate on the 60 new calibration recordings only. For each model fit a monotone logistic map on the original logits. Set a strict W cut at the higher empirical 95th percentile of sleep on calibration. Apply both cuts unchanged on assessment. Also show the legacy Dutch cuts. For development only include the unweighted temporal control and an equal log-odds combination of the inherited calibrated logistic and CNN scores with separate calibration. Neither secondary model may replace a failed primary result. Reuse calibrated parameters and thresholds unchanged under the edge rule.
+
+The primary estimand is the equal-record change, CNN minus reference, in mean low-chin W sensitivity across sleep false-positive rates 0 to 10%. Use the normalised partial ROC integral from study 07, with linear interpolation within each recording, bottom quartile of 20 to below 45 Hz chin activity within matched W and all eligible sleep. Require 20 usable matched W epochs with distinct quartile boundaries and at least one clean sleep epoch per contributing night. This integrates over operating points without picking an assessment threshold. Require at least 75 eligible nights overall, at least 20 per age band and a paired 95% lower bootstrap bound above zero for evidence of improved ranking.
+
+For further research selection also require at the new fixed cuts a positive lower paired 95% bound for equal-night low-chin W sensitivity and a lower paired bound for pooled sleep specificity change above −1 percentage point. Require all criteria in both boundary analyses. Compute these differences by whole-record bootstrap preserving age strata, 5,000 iterations with fixed seeds. These are engineering criteria only. Report gained and lost classifications, wake and sleep accuracy, precision, calibration, timing, quality losses, conditional and unconditional coverage. Analyse age trends using the previous frozen Dutch CNN cut first. Use equal-night W sensitivity among nights with at least 20 clean W epochs. Compare 65+ minus 18–39 with a stratified two-sided interval. Repeat with sustained W, low and high chin activity and quality losses. Age is observational and the sample design changes marginal prevalence. Do not retune after assessment.
+
+## Safety and other evidence
+
+The clinical interface abstains under every context. No clinical dose, awareness, diagnosis or anaesthetic-depth output. Search separately for positive, synchronised behavioural responses and verified systemic paralysis. Any behaviour-only experiment uses frozen models, independent protocol and separate denominators. No clinical app, brain age, restricted DOSE-I files or remaining NMT controls are involved.

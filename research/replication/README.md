@@ -4,6 +4,8 @@
 
 The association between low chin activity and missed technician-scored W replicated in a separate Boston cohort. A temporal classifier caught more low-chin W than a newly trained logistic reference, at a cost in sleep specificity. That cost crossed the study limit in a secondary timing analysis. **Keep all models in offline research.** No eligible EEG recorded during independently confirmed awake systemic blockade was added. Clinical output is always withheld.
 
+[Follow-up study 08](../specificity/README.md) tested fixed thresholds on new Boston recordings and assessed transfer to an auditory keypress task. The temporal classifier frequently called sleep during documented responses. Clinical use remains unsupported.
+
 ## Read the results
 
 Open MindGuard-EEG-Review-07.html in a local browser. Choose the site, model and decision rule. The first section always shows the locked pilot model. The later sections distinguish the chosen model from its comparators and the separate timing audit. The report contains aggregate observations only. It works offline and reads no patient files.
