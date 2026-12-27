@@ -6,6 +6,10 @@ The programme now studies the organisation of the EEG across settings, including
 
 **No clinical use.** The published app, anaesthesia checkpoints, awake-paralysis protocol, original independent reserves, neonatal work and brain-age research are unchanged. This code has no app import, background service or treatment interface. It makes no consciousness or diagnostic inference. Silence from a detector cannot rule out a seizure. A moving or motionless person, a closed eye, a sleep stage, a sedative exposure or muscle attenuation cannot establish awareness.
 
+## Follow-up study 04
+
+[Longer seizure recordings and routine EEG research](../events/README.md) · [Held-out outcomes and failed comparisons](../events/MODEL_CARD.md). The follow-up used a separate recording-level cohort and reused the seizure test participants. It does not replace these frozen results.
+
 ## Learning objectives and limits
 
 | Question | Implemented now | Evidence required for wider interpretation |
