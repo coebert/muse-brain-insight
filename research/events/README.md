@@ -6,6 +6,10 @@
 
 This folder imports the existing [general EEG helpers](../general/README.md) directly. No application module imports this folder. The two research studies have separate participants, features, weights and scoring. Do not combine their labels or treat one as independent validation of the other.
 
+## Follow-up study 05
+
+[EEG timing, electrode tags and device transfer](../localisation/README.md) preserves the study 04 splits and model files. Timing improved internally, but 44 of 45 additional same-source normal recordings crossed the new any-mark review cut. Clinical output remains abstention. [Results and limitations](../localisation/MODEL_CARD.md)
+
 ## Reproduction
 
 Reference environment on isolated Linux x86-64 CPU used Python 3.14.4, Node 22.23.5, PyTorch 2.10.0+cpu, two threads and fixed seeds. CPU and the pinned packages are the reference. No Apple GPU was available for testing. Dependencies are in [requirements.txt](../general/requirements.txt). The study is substantial. Allow several GB of private scratch space and tens of GB of public downloads. Run in the checked-out research branch from this folder. Use a secure directory outside the repository. Do not point any of these paths at a personal recording library.
