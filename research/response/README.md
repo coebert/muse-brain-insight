@@ -6,6 +6,8 @@
 
 The offline MindGuard-EEG-Review-09.html lets you change the interval, decision threshold and displayed electrode. Open the sections to inspect calibration, task difficulty, input perturbations, age groups and training losses. All figures and traces are group summaries. It makes no network requests and has no clinical data input. The separate MindGuard-EEG-Models-09.zip contains versioned research weights, graph specifications, aggregate results, checksums, environment and protocols. It carries no permission to deploy a model.
 
+[Study 10](../evoked/README.md) checks what time-locked EEG after an auditory target adds to this work. It also measures the effect of stimulus history on a separate attention task.
+
 ## What changed
 
 We trained a dedicated behavioural model from continuous EEG in a visual memory task. We evaluated transfer to a different laboratory and trained separate models for auditory responses during drowsiness. We checked the association with high-frequency activity independently. No outputs feed the Base44 app. There is no change to the earlier response, sleep, brain-age or anaesthetic models. DOSE-I files and fitted parameters were not used.
