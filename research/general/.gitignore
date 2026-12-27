@@ -1,0 +1,8 @@
+# Never track local study materials, caches, reports, graphs or model weights.
+*
+!.gitignore
+!*.py
+!compat.mjs
+!*.md
+!sources.csv
+!requirements.txt

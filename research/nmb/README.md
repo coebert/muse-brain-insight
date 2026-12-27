@@ -4,6 +4,10 @@
 
 This branch adds two retrospective response experiments and an aggregate panel under the existing research review. There is no live inference hook or communication with a clinical device. The published estimator, dose handling, alerts, exports, safeguards and brain-age work are unchanged.
 
+## General scalp EEG research · 03
+
+[Study and reproduction](../general/README.md) · [Results and failures](../general/MODEL_CARD.md). The separate resting EEG, sleep and seizure experiments use public data only. They do not provide awake-paralysis evidence or change the response models.
+
 ## Extension 02 · additional data quality and training
 
 The [measured results and reproduction guide](RESULTS_02.md) cover two separate offline studies, signal stress checks and the [independent roster check](roster.py). Read the [analysis plan](EXTENSION_02.md) with the recorded source corrections. No new awake-paralysis cohort qualified. Neither extension enters the original nmb-01 model or the dashboard.
